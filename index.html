@@ -94,8 +94,7 @@ body.sopen .search{display:block}
 .card.out .em{display:none}
 .sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}
 .mat{align-self:flex-start;background:none;border:0;padding:2px 0;margin:2px 0;font:inherit;font-size:.74rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px}
-.mat b{color:var(--purple)}
-.mat i{font-style:normal;width:15px;height:15px;border-radius:50%;background:#EDE6FB;color:var(--purple);font-size:.65rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.mat b{color:var(--purple);text-decoration:underline dotted;text-underline-offset:3px}
 #mw{position:fixed;inset:0;background:#000a;z-index:45;display:none;align-items:center;justify-content:center;padding:18px}
 #mw.on{display:flex}
 #mw .box{background:#fff;border-radius:18px;padding:18px;max-width:340px;width:100%}
@@ -290,7 +289,7 @@ function drawGrid(){
   $("grid").innerHTML = items.length ? items.map(({p,i}) => {
     const c = ci(i), k = Math.min(ph[p.name]||0, Math.max(p.imgs.length-1,0)), im = p.imgs[k];
     const sw = p.colors.length ? `<div class="sw">${p.colors.map((x,j)=>`<button class="dot${j===c?" on":""}" style="background:${esc(x.hex)}" title="${esc(x.name)}" aria-label="${esc(x.name)}" onclick="pick(${i},${j})"></button>`).join("")}<span class="cn">${esc(p.colors[c].name)}</span></div>` : "";
-    const mt = p.mat ? `<button class="mat" data-mat="${esc(p.mat)}">Material: <b>${esc(p.mat)}</b> <i>i</i></button>` : "";
+    const mt = p.mat ? `<button class="mat" data-mat="${esc(p.mat)}">Material: <b>${esc(p.mat)}</b></button>` : "";
     const dots = p.imgs.length>1 ? `<div class="dots">${p.imgs.map((_,j)=>`<button class="${j===k?"on":""}" aria-label="Foto ${j+1}" onclick="shot(${i},${j})"></button>`).join("")}</div>` : "";
     return `<article class="card${p.out?" out":""}">
       <div class="pic${im?" hasimg":""}">${p.out?'<span class="badge">Sin stock</span>':""}<span class="em">${esc(p.emoji)}</span>${im?`<img src="${esc(imgSrc(im))}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentNode.classList.remove('hasimg');this.remove()">`:""}${dots}</div>
