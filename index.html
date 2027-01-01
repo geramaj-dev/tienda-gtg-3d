@@ -92,7 +92,7 @@ body.sopen .search{display:block}
 .badge{position:absolute;top:8px;left:8px;z-index:1;background:#b3261e;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
 .card.out .pic img{opacity:.45;filter:grayscale(1)}
 .card.out .em{display:none}
-.sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}
 .mat{align-self:flex-start;background:none;border:0;padding:2px 0;margin:2px 0;font:inherit;font-size:.74rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px}
 .mat b{color:var(--purple);text-decoration:underline dotted;text-underline-offset:3px}
 #mw{position:fixed;inset:0;background:#000a;z-index:45;display:none;align-items:center;justify-content:center;padding:18px}
@@ -247,15 +247,16 @@ async function loadSheet(){
     const rows = parseCSV(await res.text());
     const h = rows[0].map(norm);
     const col = (n,d) => { const i = h.indexOf(n); return i<0 ? d : i; };
-    const iN=col("nombre",0), iD=col("descripcion",1), iP=col("precio",2), iE=col("emoji",3), iI=col("imagen",-1), iC=col("categoria",-1), iS=col("stock",-1), iM=col("material",-1), iK=h.findIndex(x=>x.includes("color"));
+    const iN=col("nombre",0), iD=col("descripcion",1), iP=col("precio",2), iE=col("emoji",3), iI=col("imagen",-1), iC=col("categoria",-1), iS=col("stock",-1), iM=col("material",-1), iB=col("publicar",-1), iK=h.findIndex(x=>x.includes("color"));
     const list = rows.slice(1).map(r => ({
       name:(r[iN]||"").trim(), desc:(r[iD]||"").trim(),
       price:parseInt((r[iP]||"").replace(/\D/g,""),10),
       emoji:(r[iE]||"").trim()||DEFAULT_EMOJI,
       imgs: iI>=0 ? list_(r[iI]) : [], colors: iK>=0 ? parseColors(r[iK]) : [], cats: iC>=0 ? (r[iC]||"").split(/[;|,]/).map(x=>x.trim()).filter(Boolean) : [],
+      pub: iB<0 || ["si","x","1","true","yes"].includes(norm(r[iB])),
       mat: iM>=0 ? (r[iM]||"").trim() : "",
       out: iS>=0 && ["no","agotado","sin stock","0","false"].includes(norm(r[iS]))
-    })).filter(p => p.name && p.price>0);
+    })).filter(p => p.name && p.price>0 && p.pub);
     if(list.length){ PRODUCTS = list; Object.keys(cart).forEach(k => { const p = PRODUCTS.find(x => x.name === k.split("|")[0]); if(!p || p.out) delete cart[k]; }); save(); }
   }catch(e){ console.error("Error leyendo la planilla:", e); }
   drawAll();
