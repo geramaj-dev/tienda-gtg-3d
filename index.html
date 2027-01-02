@@ -5,17 +5,19 @@
 <meta name="theme-color" content="#4C1D95">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTG 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="description" content="Piezas y objetos impresos en 3D. Armá tu pedido y envialo por WhatsApp.">
 <style>
 /* ===== COLORES (la tienda es siempre clara) ===== */
 :root{
-  --bg:#ffffff;--surface:#ffffff;--text:#1b1830;--muted:#5b5668;--border:#cfc8e3;
+  --bg:#F7F5FC;--surface:#ffffff;--text:#1b1830;--muted:#5b5668;--border:#cfc8e3;
   --hdr:#ffffff;--hdrb:#e3def0;--brand:#160F2E;--acc:#0E7490;--hero:#160F2E;
   --price:#6D28D9;--gt:#04794b;--out:#e6e3ee;--outt:#5b5668;--shadow:rgba(27,24,48,.08);
   --c0:#E6FBF2;--i0:#04794b;--c1:#F1E9FE;--i1:#6D28D9;--c2:#EAF8FF;--i2:#0E7490;--c3:#eceaf0;--i3:#4a4560;
-  --green:#00C87A;--purple:#8B3CF0;color-scheme:only light;
+  --green:#00C87A;--purple:#8B3CF0;--disp:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:only light;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -47,12 +49,13 @@ body.sopen .search{display:block}
 }
 
 /* Portada */
-.hero{background:transparent;color:#fff;padding:18px 16px 26px}
-.hero .in{max-width:1100px;margin:0 auto}
-.hero h1{margin:0 0 6px;font-size:1.65rem;line-height:1.15}
+.hero{background:transparent;color:#fff;padding:18px 0 26px}
+.hero .in{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero h1{margin:0 0 6px;font-size:1.8rem;line-height:1.1;font-family:var(--disp)}
 .hero p{margin:0 0 16px;max-width:460px;color:#d9d2ee}
-.hero a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--green);color:#04261a;margin:0 8px 8px 0}
-.hero a.alt{background:transparent;border:2px solid #fff;color:#fff;font-weight:700;padding:0 18px}
+.hero a{display:inline-flex;align-items:center;vertical-align:middle;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--green);color:#04261a;margin:0 8px 8px 0}
+.hero a.alt{background:transparent;border:0;color:#fff;font-weight:600;padding:0 6px;margin-left:8px;text-decoration:underline;text-underline-offset:4px}
+.hero a.alt svg{display:none}
 
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 30px}
 
@@ -67,23 +70,25 @@ body.sopen .search{display:block}
 .ctitle{font-size:1.05rem;font-weight:800;margin:14px 0 6px}
 
 .tools{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:16px 0 12px}
-.tools h2{margin:0;font-size:1.45rem;color:var(--price)}.tools p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
-.tools select{font:inherit;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.tools h2{margin:0;font-size:1.5rem;color:var(--text);font-family:var(--disp)}.tools p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.tools select{font:inherit;font-weight:600;height:40px;padding:0 34px 0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b5668' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--text);-webkit-appearance:none;appearance:none}
+@media(max-width:699px){.tools p{display:none}}
 
 /* Productos */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column}
-.pic{position:relative;aspect-ratio:1;background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 2px 14px rgba(60,40,120,.10);transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(60,40,120,.16)}}
+.pic{position:relative;aspect-ratio:1;background:linear-gradient(145deg,#F1ECFB,#EAF8FD);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pic .em{font-size:3.2rem}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;cursor:zoom-in}
 .pic.hasimg .em{visibility:hidden}
-.info{padding:8px 2px 0;display:flex;flex-direction:column;gap:4px;flex:1}
-.info h3{margin:0;font-size:.95rem;line-height:1.25}
+.info{padding:10px 2px 0;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{margin:0;font-size:.98rem;line-height:1.2;font-family:var(--disp);font-weight:700}
 .info .d{margin:0;color:var(--muted);font-size:.78rem;flex:1}
-.price{font-weight:800;font-size:1.15rem;color:var(--price)}
-.add{width:100%;height:44px;margin-top:4px;background:var(--green);color:#04261a;border:0;border-radius:10px;font-weight:800}
+.price{font-weight:700;font-size:1.3rem;color:var(--text);font-family:var(--disp);margin-top:2px}
+.add{width:100%;height:44px;font-size:.92rem;margin-top:4px;background:var(--green);color:#04261a;border:0;border-radius:10px;font-weight:800}
 .add:disabled{background:var(--out);color:var(--outt);cursor:not-allowed}
 .step{display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:4px;border:2px solid var(--green);border-radius:10px}
 .step button{background:none;border:0;height:100%;padding:0 14px;font-size:1.2rem;font-weight:800;color:var(--gt)}
@@ -92,7 +97,7 @@ body.sopen .search{display:block}
 .badge{position:absolute;top:8px;left:8px;z-index:1;background:#b3261e;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
 .card.out .pic img{opacity:.45;filter:grayscale(1)}
 .card.out .em{display:none}
-.sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}
+.sw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
 .mat{align-self:flex-start;background:none;border:0;padding:2px 0;margin:2px 0;font:inherit;font-size:.74rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px}
 .mat b{color:var(--purple);text-decoration:underline dotted;text-underline-offset:3px}
 #mw{position:fixed;inset:0;background:#000a;z-index:45;display:none;align-items:center;justify-content:center;padding:18px}
@@ -102,16 +107,20 @@ body.sopen .search{display:block}
 #mw h4 span{background:#EDE6FB;color:var(--purple);padding:3px 10px;border-radius:999px;font-size:.85rem;margin-left:6px}
 #mw .aviso{background:#FFF4DB;border:1px solid #F4D488;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:.85rem;line-height:1.4}
 #mw button{margin-top:14px;width:100%;height:42px;border:0;border-radius:12px;background:var(--green);color:#04261a;font-weight:800;font-size:.95rem;cursor:pointer}
-.sw .cn{font-size:.75rem;color:var(--muted)}
-.dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);padding:0}
-.sw .dot.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--price)}
+.sw .cn{font-size:.78rem;color:var(--muted)}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);padding:0}
+.sw .dot.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--price)}
 .dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:1}
 .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#0004}
 .dots button.on{background:var(--price)}
 
+.custom{margin-top:26px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 14px rgba(60,40,120,.08);display:flex;flex-direction:column;gap:12px}
+.custom h3{margin:0;font-size:1.05rem;font-family:var(--disp)}.custom p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+.custom a{height:44px;border-radius:12px;background:var(--green);color:#04261a;font-weight:800;font-size:.92rem;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 22px}
+@media(min-width:700px){.custom{flex-direction:row;align-items:center;justify-content:space-between}.custom a{flex:0 0 auto}}
 footer{background:#160F2E;color:#fff;margin-top:24px;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .fstripe{height:5px;background:linear-gradient(90deg,#8B3CF0,#00C2FF,#00C87A)}
-.fin{max-width:1100px;margin:0 auto;padding:26px 20px 22px}
+.fin{max-width:1100px;margin:0 auto;padding:26px 16px 22px}
 .fbrand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.4rem}
 .fbrand img{height:44px;width:auto;display:block}
 .fbrand b{color:#00C2FF}
@@ -125,7 +134,8 @@ body.hasbar footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 /* Barra de pedido y WhatsApp */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--hdrb);box-shadow:0 -4px 14px var(--shadow);display:none}
 .bar button{width:100%;height:52px;background:var(--purple);color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:700;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
-.wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:14;width:54px;height:54px;border-radius:50%;background:#1f7a4f;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0004;text-decoration:none}
+.wa{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:14;width:46px;height:46px;opacity:0;pointer-events:none;transition:opacity .2s;border-radius:50%;background:#1f7a4f;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0004;text-decoration:none}
+.wa.show{opacity:1;pointer-events:auto}
 body.hasbar .wa{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 /* Carrito */
@@ -173,6 +183,7 @@ body.open #ov{display:block}body.open #drawer{transform:none}
   <div class="tools"><div><h2>Tienda</h2><p id="shown"></p></div>
     <select id="sort" aria-label="Ordenar"><option value="">Ordenar</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">Nombre A-Z</option></select></div>
   <div class="grid" id="grid"></div>
+  <div class="custom"><div><h3>¿Necesitás algo a medida?</h3><p>Contanos la idea por WhatsApp y te pasamos presupuesto.</p></div><a id="cWa" target="_blank" rel="noopener">Escribirnos por WhatsApp</a></div>
 </div>
 <footer>
   <div class="fstripe"></div>
@@ -182,12 +193,12 @@ body.open #ov{display:block}body.open #drawer{transform:none}
       <a class="fwa" id="fWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg> WhatsApp</a>
       <a class="fst" href="https://geramaj-dev.github.io/gtg-estado-pedidos/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2,10.96C1.5,10.68 1.35,10.07 1.63,9.59L3.13,7C3.24,6.8 3.41,6.66 3.6,6.58L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.66,6.72 20.82,6.88 20.91,7.08L22.36,9.6C22.64,10.08 22.47,10.69 22,10.96L21,11.54V16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V10.96C2.7,11.13 2.32,11.14 2,10.96M12,4.15V4.15L12,10.85V10.85L17.96,7.5L12,4.15M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V12.69L14,15.59C13.67,15.77 13.3,15.76 13,15.6V19.29L19,15.91M13.85,13.36L20.13,9.73L19.55,8.72L13.27,12.35L13.85,13.36Z"/></svg> Mi pedido</a>
     </div>
-    <div class="fcopy">© GTG 3D · Pedidos por WhatsApp · Estado de mi pedido</div>
+    <div class="fcopy">© GTG 3D · Pedidos por WhatsApp</div>
   </div>
 </footer>
 
 <div class="bar" id="bar"><button id="openBar"><span id="barN"></span><span id="barT"></span></button></div>
-<a class="wa" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" style="width:28px;height:28px" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg></a>
+<a class="wa" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" style="width:24px;height:24px" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg></a>
 
 <div id="mw"><div class="box"><h4>Material<span id="mwn"></span></h4><div class="aviso" id="mwt"></div><button id="mwx">Entendido</button></div></div>
 <div id="lb"><button id="lbx" aria-label="Cerrar">✕</button><img alt=""></div>
@@ -235,6 +246,7 @@ let cart = {}, cat = "Todos", query = "", sort = "", sel = {}, ph = {};
 try { cart = JSON.parse(localStorage.getItem("gtg-cart2")||"{}"); } catch(e) { cart = {}; }
 const save = () => { try { localStorage.setItem("gtg-cart2", JSON.stringify(cart)); } catch(e) {} };
 $("waFloat").href = $("fWa").href = "https://wa.me/" + WHATSAPP;
+$("cWa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola! Quiero consultar por un producto a medida.");
 
 const list_ = t => (t||"").split(/[;|]/).map(x=>x.trim()).filter(Boolean);
 const parseColors = t => (t||"").split(/[;|,]/).map(x=>x.trim()).filter(Boolean).map(x => { const [n,h] = x.split(":").map(v=>v.trim()); const hex = h || (n[0]==="#" ? n : COLOR_MAP[norm(n)]) || "#bbbbbb"; return {name:n, hex}; });
@@ -277,7 +289,7 @@ function ctl(i){
   const c = ci(i), n = cart[keyOf(i,c)]||0;
   if(PRODUCTS[i].out) return `<button class="add" disabled>Sin stock</button>`;
   return n ? `<div class="step"><button onclick="change(${i},${c},-1)" aria-label="Quitar uno">−</button><span>${n}</span><button onclick="change(${i},${c},1)" aria-label="Agregar uno">+</button></div>`
-           : `<button class="add" onclick="change(${i},${c},1)">Comprar</button>`;
+           : `<button class="add" onclick="change(${i},${c},1)">Agregar al carrito</button>`;
 }
 function pick(i,c){ const n = PRODUCTS[i].name; sel[n] = c; if(PRODUCTS[i].imgs[c]) ph[n] = c; drawGrid(); }
 function shot(i,k){ ph[PRODUCTS[i].name] = k; drawGrid(); }
@@ -366,7 +378,7 @@ $("mw").onclick = e => { if(e.target.id==="mw"||e.target.id==="mwx") $("mw").cla
 $("lb").onclick = () => $("lb").classList.remove("on");
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("lb").classList.remove("on"); $("mw").classList.remove("on"); } });
 const hdr = document.querySelector("header");
-const onScroll = () => hdr.classList.toggle("stuck", window.scrollY > 8);
+const onScroll = () => { hdr.classList.toggle("stuck", window.scrollY > 8); $("waFloat").classList.toggle("show", window.scrollY > 300); };
 window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 drawAll(); loadSheet();
 </script>
